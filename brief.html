@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BriefReady — Turn client chaos into crystal clarity</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Space Grotesk (Display) + Space Mono (Quotes/Tags) + Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            mono: ['"Space Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            studio: {
+              bg: 'var(--bg-canvas)',
+              ink: 'var(--ink)',
+              mint: 'var(--mint)',
+              mintInk: 'var(--mint-ink)',
+              mustard: 'var(--mustard)',
+              mustardInk: 'var(--mustard-ink)',
+              coral: 'var(--coral)',
+              coralInk: 'var(--coral-ink)',
+              tangerine: 'var(--tangerine)',
+              cobalt: 'var(--cobalt)',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-canvas: #F6F1E6;
+      --surface: #FCF9F2;
+      --surface-muted: #EFE9DC;
+      --ink: #2C2A28;
+      --muted-ink: #66615B;
+      --border-ink: #3D3935;
+      --shadow-ink: #3D3935;
+      --dot-color: rgba(61, 57, 53, 0.10);
+      --mint: #C6EBD0;
+      --mint-ink: #174D2A;
+      --mustard: #F2DA85;
+      --mustard-ink: #5A4109;
+      --coral: #F2C4C2;
+      --coral-ink: #671F1C;
+      --tangerine: #E8865A;
+      --cobalt: #6458C9;
+    }
+
+    html[data-theme="dark"] {
+      --bg-canvas: #17171B;
+      --surface: #212127;
+      --surface-muted: #2A2A32;
+      --ink: #EAE6DE;
+      --muted-ink: #A7A299;
+      --border-ink: #55525E;
+      --shadow-ink: #0E0E12;
+      --dot-color: rgba(234, 230, 222, 0.065);
+      --mint: #244735;
+      --mint-ink: #BCE5CC;
+      --mustard: #473B1C;
+      --mustard-ink: #F2DC9B;
+      --coral: #492628;
+      --coral-ink: #F2C4C0;
+      --tangerine: #C96E47;
+      --cobalt: #6E63D4;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--ink);
+      background-image: radial-gradient(var(--dot-color) 1.2px, transparent 1.2px);
+      background-size: 20px 20px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .font-display { font-family: 'Space Grotesk', system-ui, sans-serif; }
+    .font-mono { font-family: 'Space Mono', ui-monospace, monospace; }
+
+    /* Neo-Brutalist Surfaces */
+    .nb-card {
+      background: var(--surface);
+      border: 2.5px solid var(--border-ink);
+      box-shadow: 5px 5px 0px var(--shadow-ink);
+    }
+
+    .nb-card-sm {
+      border: 2px solid var(--border-ink);
+      box-shadow: 3px 3px 0px var(--shadow-ink);
+    }
+
+    .nb-btn {
+      border: 2.5px solid var(--border-ink);
+      box-shadow: 4px 4px 0px var(--shadow-ink);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+    }
+    .nb-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0px var(--shadow-ink);
+    }
+    .nb-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px var(--shadow-ink);
+    }
+
+    .nb-pill-btn {
+      border: 2px solid var(--border-ink);
+      box-shadow: 2px 2px 0px var(--shadow-ink);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .nb-pill-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px var(--shadow-ink);
+    }
+    .nb-pill-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0px 0px 0px var(--shadow-ink);
+    }
+
+    .nb-input {
+      border: 2.5px solid var(--border-ink);
+      background: var(--surface-muted);
+      color: var(--ink);
+      transition: box-shadow 0.15s ease;
+    }
+    .nb-input:focus {
+      outline: none;
+      box-shadow: 4px 4px 0px var(--cobalt);
+    }
+
+    .studio-header {
+      background: color-mix(in srgb, var(--bg-canvas) 94%, transparent);
+      border-bottom: 2.5px solid var(--border-ink);
+    }
+
+    .studio-footer {
+      background: var(--surface);
+      border-top: 2.5px solid var(--border-ink);
+    }
+
+    .studio-subtext {
+      color: var(--muted-ink);
+    }
+
+    /* Inline Quote Highlights */
+    mark.hl-confirmed {
+      background-color: var(--mint);
+      color: var(--mint-ink);
+      border: 1.5px solid var(--border-ink);
+      border-radius: 6px;
+      padding: 0 4px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    mark.hl-unclear {
+      background-color: var(--mustard);
+      color: var(--mustard-ink);
+      border: 1.5px solid var(--border-ink);
+      border-radius: 6px;
+      padding: 0 4px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @keyframes flashJump {
+      0%   { transform: scale(1); box-shadow: 0 0 0 0 rgba(108, 92, 231, 0.7); }
+      40%  { transform: scale(1.06); box-shadow: 0 0 0 6px rgba(108, 92, 231, 0.25); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(108, 92, 231, 0); }
+    }
+    mark.hl-active {
+      outline: 2.5px solid var(--cobalt);
+      outline-offset: 2px;
+      animation: flashJump 0.7s ease;
+    }
+
+    /* Chunky Clarity Bar Stripes */
+    .clarity-stripes {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.16),
+        rgba(255, 255, 255, 0.16) 8px,
+        transparent 8px,
+        transparent 16px
+      );
+    }
+
+    /* Custom Scrollbar */
+    .pane-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+    .pane-scroll::-webkit-scrollbar-track { background: var(--surface-muted); border-left: 2px solid var(--border-ink); }
+    .pane-scroll::-webkit-scrollbar-thumb { background: var(--border-ink); border-radius: 4px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <header class="sticky top-0 z-30 studio-header backdrop-blur-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Logo & Sticker -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-studio-tangerine border-[2.5px] border-studio-ink shadow-[3px_3px_0px_var(--shadow-ink)] flex items-center justify-center -rotate-2 shrink-0">
+          <svg class="w-6 h-6 text-studio-ink" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight leading-none text-studio-ink">BriefReady</h1>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold uppercase tracking-wider bg-studio-mustard text-studio-mustardInk border-2 border-studio-ink -rotate-1">
+              Turn client chaos into crystal clarity
+            </span>
+          </div>
+          <p class="font-mono text-[11px] studio-subtext mt-0.5">Zero-hallucination brief studio • 100% local in browser</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-studio-mint text-studio-mintInk border-2 border-studio-ink font-mono text-[11px] font-bold">
+          <span class="w-2 h-2 rounded-full bg-studio-mintInk"></span>
+          QUOTE GATE: ON
+        </span>
+        <button
+          id="btnThemeToggle"
+          type="button"
+          aria-label="Toggle dark or light theme"
+          class="nb-btn px-3.5 py-2 rounded-xl bg-[var(--surface)] text-studio-ink font-display font-bold text-xs sm:text-sm flex items-center gap-1.5 hover:bg-studio-mustard"
+        >
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">Dark</span>
+        </button>
+        <button
+          id="btnClearNew"
+          type="button"
+          class="nb-btn px-3.5 py-2 rounded-xl bg-[var(--surface)] text-studio-ink font-display font-bold text-xs sm:text-sm flex items-center gap-1.5 hover:bg-studio-coral"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          Reset
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div
+    id="toast"
+    class="hidden fixed bottom-6 right-6 z-50 px-5 py-3 rounded-xl bg-studio-mustard text-studio-mustardInk border-[2.5px] border-studio-ink shadow-[4px_4px_0px_var(--shadow-ink)] font-display font-bold text-sm flex items-center gap-2 -rotate-1"
+  >
+    <span class="w-2.5 h-2.5 rounded-full bg-studio-mustardInk"></span>
+    <span id="toastText">Copied!</span>
+  </div>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <section class="lg:col-span-5 lg:sticky lg:top-24 nb-card rounded-2xl overflow-hidden flex flex-col">
+        <div class="px-5 py-3.5 bg-studio-mustard border-b-[2.5px] border-studio-ink flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <h2 class="font-display text-lg font-bold tracking-tight text-studio-mustardInk">The Raw Chaos</h2>
+            <span id="sourceIconLock" class="hidden px-2 py-0.5 rounded bg-[var(--border-ink)] text-[var(--surface)] font-mono text-[10px] font-bold">LOCKED</span>
+          </div>
+
+          <div class="inline-flex bg-[var(--surface)] border-2 border-studio-ink rounded-lg p-0.5 text-[11px] font-mono font-bold">
+            <button id="btnModeEdit" type="button" class="px-2.5 py-1 rounded-md transition">Edit</button>
+            <button id="btnModeLock" type="button" class="px-2.5 py-1 rounded-md transition">Locked Review</button>
+          </div>
+        </div>
+
+        <div class="px-5 py-3 bg-[var(--surface)] border-b-2 border-studio-ink flex flex-wrap items-center gap-2">
+          <span class="font-mono text-[10px] font-bold uppercase tracking-wider studio-subtext mr-1">Samples:</span>
+          <button data-sample="whatsapp" class="sample-option nb-pill-btn px-2.5 py-1 rounded-full bg-studio-coral text-studio-coralInk font-mono text-[11px] font-bold">Messy WhatsApp</button>
+          <button data-sample="email" class="sample-option nb-pill-btn px-2.5 py-1 rounded-full bg-studio-mustard text-studio-mustardInk font-mono text-[11px] font-bold">Vague Email</button>
+          <button data-sample="clear" class="sample-option nb-pill-btn px-2.5 py-1 rounded-full bg-studio-mint text-studio-mintInk font-mono text-[11px] font-bold">Almost Clear</button>
+        </div>
+
+        <div id="leftEditMode" class="p-5 space-y-4">
+          <textarea
+            id="rawInput"
+            rows="10"
+            placeholder="Paste that messy WhatsApp text, rambling email, or Slack message right here...&#10;&#10;We'll separate what's actually Locked In from vague fluff and MIA decisions."
+            class="w-full nb-input rounded-xl p-4 text-sm leading-relaxed font-sans placeholder:opacity-60 resize-y"
+          ></textarea>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <span class="font-mono text-[11px] studio-subtext">
+              Shortcut: <kbd class="px-1.5 py-0.5 rounded bg-[var(--surface-muted)] border-2 border-studio-ink font-bold text-[10px]">Ctrl/⌘ + Enter</kbd>
+            </span>
+            <button
+              id="btnAnalyze"
+              type="button"
+              class="nb-btn px-5 py-2.5 rounded-xl bg-studio-tangerine text-studio-ink font-display font-bold text-sm flex items-center justify-center gap-2 hover:brightness-105"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+              <span>Triage This Chaos</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="leftLockedMode" class="hidden flex flex-col">
+          <div id="lockedOriginalText" class="p-5 bg-[var(--surface)] text-sm leading-7 text-studio-ink whitespace-pre-wrap overflow-y-auto pane-scroll max-h-[58vh]"></div>
+          <div class="px-5 py-2.5 bg-[var(--surface-muted)] border-t-2 border-studio-ink flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] font-bold">
+            <span class="studio-subtext">Click any quote card → jump here</span>
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-studio-mint text-studio-mintInk border border-studio-ink">Locked In</span>
+              <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-studio-mustard text-studio-mustardInk border border-studio-ink">Vague</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lg:col-span-7 nb-card rounded-2xl overflow-hidden flex flex-col">
+        <div id="emptyRightState" class="p-10 sm:p-16 text-center space-y-4 bg-[var(--surface)]">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-studio-cobalt text-white border-[2.5px] border-studio-ink shadow-[4px_4px_0px_var(--shadow-ink)] flex items-center justify-center rotate-3">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+            </svg>
+          </div>
+          <h3 class="font-display text-2xl font-bold text-studio-ink">Feed me a messy client brief.</h3>
+          <p class="text-sm studio-subtext max-w-md mx-auto">
+            Click one of the sample pills on the left—or paste your own chaos—and I'll verify every single quote without hallucinating a single deadline or budget.
+          </p>
+        </div>
+
+        <div id="resultsWorkspace" class="hidden flex flex-col">
+          <!-- Clarity Meter Header -->
+          <div class="p-5 bg-[var(--surface)] border-b-[2.5px] border-studio-ink space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="font-display text-lg font-bold tracking-tight">Clarity Meter</h2>
+                <p class="font-mono text-[11px] studio-subtext">Strict quote-verified scope readiness</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] font-bold">
+                <span class="px-2.5 py-1 rounded-full bg-studio-mint text-studio-mintInk border-2 border-studio-ink">
+                  <span id="countConfirmed">0</span> Locked In
+                </span>
+                <span class="px-2.5 py-1 rounded-full bg-studio-mustard text-studio-mustardInk border-2 border-studio-ink">
+                  <span id="countUnclear">0</span> Huh? Vague
+                </span>
+                <span class="px-2.5 py-1 rounded-full bg-studio-coral text-studio-coralInk border-2 border-studio-ink">
+                  <span id="countMissing">0</span> MIA / Missing
+                </span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div class="flex-1 h-5 rounded-full bg-[var(--surface-muted)] border-[2.5px] border-studio-ink overflow-hidden">
+                <div id="clarityBar" class="h-full clarity-stripes bg-studio-mint transition-all duration-500 border-r-2 border-studio-ink" style="width: 0%"></div>
+              </div>
+              <span id="clarityPct" class="font-display text-xl font-bold w-14 text-right">0%</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 border-b-[2.5px] border-studio-ink bg-[var(--surface-muted)]">
+            <button data-tab="triage" class="tab-btn py-3 px-2 font-display font-bold text-xs sm:text-sm border-r-2 border-b-2 sm:border-b-0 border-studio-ink transition">1. Triage</button>
+            <button data-tab="brief" class="tab-btn py-3 px-2 font-display font-bold text-xs sm:text-sm sm:border-r-2 border-b-2 sm:border-b-0 border-studio-ink transition">2. The Brief</button>
+            <button data-tab="checklist" class="tab-btn py-3 px-2 font-display font-bold text-xs sm:text-sm border-r-2 border-studio-ink transition">3. Checklist</button>
+            <button data-tab="questions" class="tab-btn py-3 px-2 font-display font-bold text-xs sm:text-sm transition">4. Ask Client</button>
+          </div>
+
+          <!-- TAB 1: TRIAGE -->
+          <div id="tab-triage" class="tab-panel p-5 bg-[var(--surface)] space-y-6">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h4 class="font-display text-base font-bold text-studio-mintInk flex items-center gap-2">
+                  <span class="w-3 h-3 rounded bg-studio-mint border-2 border-studio-ink"></span>
+                  Locked In (Quote-Verified)
+                </h4>
+                <span class="font-mono text-[10px] font-bold uppercase studio-subtext">Click to jump</span>
+              </div>
+              <div id="confirmedList" class="space-y-3"></div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h4 class="font-display text-base font-bold text-studio-mustardInk flex items-center gap-2">
+                  <span class="w-3 h-3 rounded bg-studio-mustard border-2 border-studio-ink"></span>
+                  Huh? Vague Alerts
+                </h4>
+                <span class="font-mono text-[10px] font-bold uppercase studio-subtext">Needs definition</span>
+              </div>
+              <div id="unclearList" class="space-y-3"></div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h4 class="font-display text-base font-bold text-studio-coralInk flex items-center gap-2">
+                  <span class="w-3 h-3 rounded bg-studio-coral border-2 border-studio-ink"></span>
+                  MIA / Missing Decisions
+                </h4>
+                <span class="font-mono text-[10px] font-bold uppercase studio-subtext">Never guessed</span>
+              </div>
+              <div id="missingList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            </div>
+          </div>
+
+          <!-- TAB 2: THE BRIEF -->
+          <div id="tab-brief" class="tab-panel hidden p-5 bg-[var(--surface)] space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h4 class="font-display text-lg font-bold">The Brief (Editable Draft)</h4>
+                <p class="font-mono text-[11px] studio-subtext">Unconfirmed slots stay strictly <strong>TO BE CONFIRMED</strong>.</p>
+              </div>
+              <button id="btnCopyBrief" type="button" class="nb-btn px-4 py-2 rounded-xl bg-studio-cobalt text-white font-display font-bold text-xs flex items-center justify-center gap-1.5 shrink-0">
+                Copy Brief
+              </button>
+            </div>
+            <textarea
+              id="draftBriefArea"
+              rows="14"
+              class="w-full nb-input rounded-xl p-4 font-mono text-xs sm:text-sm leading-relaxed text-studio-ink resize-y"
+            ></textarea>
+          </div>
+
+          <!-- TAB 3: CHECKLIST -->
+          <div id="tab-checklist" class="tab-panel hidden p-5 bg-[var(--surface)] space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h4 class="font-display text-lg font-bold">Deliverables Checklist</h4>
+                <p class="font-mono text-[11px] studio-subtext">Tick off confirmed items, edit inline, or add your own.</p>
+              </div>
+              <button id="btnCopyChecklist" type="button" class="nb-btn px-4 py-2 rounded-xl bg-studio-cobalt text-white font-display font-bold text-xs flex items-center justify-center gap-1.5 shrink-0">
+                Copy Checklist
+              </button>
+            </div>
+
+            <div id="checklistItems" class="space-y-2.5"></div>
+
+            <form id="addChecklistForm" class="flex gap-2.5 pt-2">
+              <input
+                id="newChecklistInput"
+                type="text"
+                placeholder="Add another deliverable..."
+                class="flex-1 nb-input rounded-xl px-3.5 py-2 text-sm"
+              />
+              <button type="submit" class="nb-btn px-4 py-2 rounded-xl bg-studio-mustard text-studio-mustardInk font-display font-bold text-xs shrink-0">+ Add</button>
+            </form>
+          </div>
+
+          <!-- TAB 4: ASK CLIENT -->
+          <div id="tab-questions" class="tab-panel hidden p-5 bg-[var(--surface)] space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h4 class="font-display text-lg font-bold">Ask Client (Ready to Send)</h4>
+                <p class="font-mono text-[11px] studio-subtext">Friendly WhatsApp/email questions built from real gaps.</p>
+              </div>
+              <button id="btnCopyQuestions" type="button" class="nb-btn px-4 py-2 rounded-xl bg-studio-cobalt text-white font-display font-bold text-xs flex items-center justify-center gap-1.5 shrink-0">
+                Copy All Questions
+              </button>
+            </div>
+
+            <div id="questionsList" class="space-y-3"></div>
+
+            <button
+              id="btnAddQuestion"
+              type="button"
+              class="w-full py-2.5 rounded-xl border-2 border-dashed border-studio-ink bg-[var(--surface)] font-display font-bold text-xs hover:bg-studio-mustard transition"
+            >
+              + Add Custom Question
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="mt-8 studio-footer">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] font-bold">
+      <span>BriefReady • Neo-Brutalist Studio MVP</span>
+      <span id="savedIndicator" class="inline-flex items-center gap-1.5 text-studio-mintInk">
+        <span class="w-2 h-2 rounded-full bg-studio-mint border border-studio-ink"></span>
+        Draft saved locally
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'briefready_neobrutalist_v1';
+      const THEME_KEY = 'briefready_theme_v1';
+
+      const SAMPLES = {
+        whatsapp: `Hey! Can you build a modern website quickly for our small business? It should look clean, sleek, pop with a cool vibe, and be user-friendly with a contact form. Let's keep it affordable!`,
+        email: `Subject: Website Redesign\n\nHi there,\n\nWe need a simple, professional redesign of our current website ASAP. It should feel intuitive and scalable for future growth. Definitely need a dashboard, login, blog, and SEO.\n\nWe'll send our logo soon. Budget is cheap for now. Thanks!\nRiya`,
+        clear: `Hi! We need a 5-page marketing website redesign (Home, About, Services, Pricing, Contact) built for mobile and desktop.\n\nRequired features: contact form with email notifications, user login, payment integration, and a blog section.\n\nContent owner: I will send all final copy, logo, and images by Friday. Target deadline is January 25, 2027. Our budget is $1,200.\n\nAcceptance criteria: all 5 pages live on our custom domain with zero broken links and working contact form submissions.`
+      };
+
+      const VAGUE_TERMS = [
+        { term: 'modern', reason: 'Subjective aesthetic — ask for 2–3 reference sites.' },
+        { term: 'simple', reason: 'Ambiguous scope — confirm exact page/feature limits.' },
+        { term: 'clean', reason: 'Visual preference — clarify layout and brand examples.' },
+        { term: 'sleek', reason: 'Subjective style — clarify typography/color tone.' },
+        { term: 'asap', reason: 'Not a calendar date — lock in a real deadline.' },
+        { term: 'quickly', reason: 'Unmeasured timeline — define milestones & launch date.' },
+        { term: 'fast', reason: 'Could mean delivery speed or page-load performance.' },
+        { term: 'soon', reason: 'Vague timeframe — ask for a specific target date.' },
+        { term: 'nice', reason: 'Subjective quality — ask for concrete examples.' },
+        { term: 'professional', reason: 'Means different things to everyone — get references.' },
+        { term: 'good', reason: 'Undefined standard — set measurable acceptance criteria.' },
+        { term: 'affordable', reason: 'No number stated — confirm a realistic budget range.' },
+        { term: 'cheap', reason: 'No number stated — confirm a realistic budget range.' },
+        { term: 'scalable', reason: 'Undefined load target — ask for expected traffic/users.' },
+        { term: 'user-friendly', reason: 'Needs target user personas and UX goals.' },
+        { term: 'intuitive', reason: 'Needs specific UX goals or reference flows.' },
+        { term: 'pop', reason: 'Fun vibe word, zero spec — ask for bold color/motion examples.' },
+        { term: 'vibe', reason: 'Creative mood — request a moodboard or 2 inspiration links.' }
+      ];
+
+      const REQUIREMENT_PATTERNS = [
+        { cat: 'Deliverable', label: 'Poster / Flyer', slot: 'deliverables', regex: /\b(poster|flyer|brochure|banner|card|invite|invitation)\b/i },
+        { cat: 'Deliverable', label: 'Video / Reel', slot: 'deliverables', regex: /\b(video|reel|edit|editing|short)\b/i },
+        { cat: 'Deliverable', label: 'Presentation / PPT', slot: 'deliverables', regex: /\b(ppt|presentation|slide\s*deck|slides)\b/i },
+        { cat: 'Deliverable', label: 'Greeting / Card', slot: 'deliverables', regex: /\b(greeting(?:\s+message|\s+card)?|birthday\s+wish|wish\s+page)\b/i },
+        { cat: 'Deliverable', label: 'Website redesign', slot: 'deliverables', regex: /\b(website\s+redesign|redesign(?:\s+of\s+(?:our|the)\s+(?:current\s+)?(?:site|website))?)\b/i },
+        { cat: 'Deliverable', label: 'Marketing website', slot: 'deliverables', regex: /\b(marketing\s+website)\b/i },
+        { cat: 'Deliverable', label: 'Website', slot: 'deliverables', regex: /\b(website|web\s+site)\b/i },
+        { cat: 'Deliverable', label: 'Landing page', slot: 'deliverables', regex: /\b(landing\s+page)\b/i },
+        { cat: 'Deliverable', label: 'App', slot: 'deliverables', regex: /\b(web\s+app(?:lication)?|mobile\s+app|app)\b/i },
+        { cat: 'Deliverable', label: 'E-commerce store', slot: 'deliverables', regex: /\b(e-?commerce(?:\s+store)?|online\s+store|ecommerce)\b/i },
+        { cat: 'Feature', label: 'Contact form', slot: 'pages', regex: /\b(contact\s+form(?:\s+with\s+email\s+notifications)?)\b/i },
+        { cat: 'Feature', label: 'Dashboard', slot: 'pages', regex: /\b(dashboard)\b/i },
+        { cat: 'Feature', label: 'Logo', slot: 'deliverables', regex: /\b(logo)\b/i },
+        { cat: 'Feature', label: 'Payment integration', slot: 'pages', regex: /\b(payment(?:\s+integration)?|payments)\b/i },
+        { cat: 'Feature', label: 'User login', slot: 'pages', regex: /\b((?:user\s+)?login|authentication|sign\s*-?up)\b/i },
+        { cat: 'Feature', label: 'Blog', slot: 'pages', regex: /\b(blog(?:\s+section)?)\b/i },
+        { cat: 'Feature', label: 'SEO', slot: 'pages', regex: /\b(seo)\b/i },
+        { cat: 'Platform', label: 'Mobile support', slot: 'pages', regex: /\b(mobile(?:\s+and\s+desktop)?)\b/i }
+      ];
+
+      const CORE_SLOTS = [
+        { key: 'pages', label: 'Pages / Scope', question: 'How many pages or screens are included, and what is the exact scope of each?' },
+        { key: 'deliverables', label: 'Deliverables', question: 'What exact final deliverables do you expect (design files, live site, source code)?' },
+        { key: 'content', label: 'Content Owner', question: 'Who will provide final copy, logos, and images, and by what date?' },
+        { key: 'deadline', label: 'Deadline', question: 'What is the confirmed target launch date or deadline?' },
+        { key: 'budget', label: 'Budget', question: 'What is your confirmed budget or budget range?' },
+        { key: 'acceptance', label: 'Acceptance Criteria', question: 'How will we verify the project is complete and ready for sign-off?' }
+      ];
+
+      let state = {
+        analyzed: false,
+        leftMode: 'edit',
+        activeTab: 'triage',
+        activeHighlightId: null,
+        rawText: '',
+        confirmed: [],
+        unclear: [],
+        missing: [],
+        draftBrief: '',
+        checklist: [],
+        questions: []
+      };
+
+      const uid = () => Math.random().toString(36).slice(2, 8);
+      const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+
+      function applyTheme(theme) {
+        const next = theme === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        const icon = document.getElementById('themeIcon');
+        const label = document.getElementById('themeLabel');
+        if (icon) icon.textContent = next === 'dark' ? '☀️' : '🌙';
+        if (label) label.textContent = next === 'dark' ? 'Light' : 'Dark';
+        try { localStorage.setItem(THEME_KEY, next); } catch {}
+      }
+
+      function loadTheme() {
+        try {
+          const saved = localStorage.getItem(THEME_KEY);
+          if (saved === 'dark' || saved === 'light') {
+            applyTheme(saved);
+            return;
+          }
+        } catch {}
+        applyTheme('light');
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        document.getElementById('toastText').textContent = msg;
+        t.classList.remove('hidden');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => t.classList.add('hidden'), 1900);
+      }
+
+      function copyText(text, label) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(label || 'Copied!');
+        } catch {
+          showToast('Copy manually');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch {}
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) state = { ...state, ...JSON.parse(raw) };
+        } catch {}
+      }
+
+      function verifyQuote(quote, originalText) {
+        return Boolean(quote && originalText && originalText.toLowerCase().includes(quote.toLowerCase()));
+      }
+
+      function analyze(rawText) {
+        const text = rawText.trim();
+        const confirmed = [];
+        const unclear = [];
+        const filledSlots = new Set();
+
+        const addConfirmed = (category, title, quote, slot) => {
+          if (!verifyQuote(quote, text)) return;
+          if (confirmed.some((c) => c.title.toLowerCase() === title.toLowerCase())) return;
+          confirmed.push({ id: 'c_' + uid(), category, title, quote });
+          if (slot) filledSlots.add(slot);
+        };
+
+        VAGUE_TERMS.forEach(({ term, reason }) => {
+          const re = new RegExp(`\\b${term.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&')}\\b`, 'i');
+          const m = text.match(re);
+          if (m && verifyQuote(m[0], text)) {
+            unclear.push({ id: 'u_' + uid(), term: m[0], quote: m[0], reason });
+          }
+        });
+
+        let hasDeliverable = false;
+        REQUIREMENT_PATTERNS.forEach((p) => {
+          const m = text.match(p.regex);
+          if (!m) return;
+          if (p.label === 'Website' && hasDeliverable) return;
+          addConfirmed(p.cat, p.label, m[0], p.slot);
+          if (p.cat === 'Deliverable') hasDeliverable = true;
+        });
+
+        const pageMatch = text.match(/\b(\d+\s*-?\s*pages?(?:\s+[a-z\s]+)?(?:\([^)]+\))?)/i);
+        if (pageMatch) addConfirmed('Pages / Scope', `Page count: ${pageMatch[1].trim()}`, pageMatch[1].trim(), 'pages');
+
+        const MONTHS = '(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)';
+        const ORD_DAY = '(?:[0-3]?\\d(?:st|nd|rd|th)?)';
+        const DATE_TOKEN = `(?:${ORD_DAY}\\s+(?:of\\s+)?${MONTHS}(?:[,\\s]+\\d{4})?|${MONTHS}\\s+${ORD_DAY}(?:[,\\s]+\\d{4})?|\\d{4}[-/]\\d{1,2}[-/]\\d{1,2}|[0-3]?\\d[-/]\\d{1,2}(?:[-/]\\d{2,4})?|(?:next|this)\\s+(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|week|month)|end\\s+of\\s+(?:the\\s+)?(?:week|month))`;
+        const deadlineMatch =
+          text.match(new RegExp(`\\b((?:target\\s+)?deadline\\s*(?:is|:|-)?\\s*${DATE_TOKEN})\\b`, 'i')) ||
+          text.match(new RegExp(`\\b((?:due|launch(?:ing)?|deliver(?:y)?|target(?:\\s+date)?|by|before|on)\\s+(?:is\\s+|on\\s+)?${DATE_TOKEN})\\b`, 'i')) ||
+          text.match(new RegExp(`\\b(${DATE_TOKEN})\\b`, 'i'));
+        if (deadlineMatch) {
+          const rawQuote = deadlineMatch[1].trim();
+          const isVagueRelative = /^(?:asap|soon|quickly|fast)$/i.test(rawQuote);
+          if (!isVagueRelative) {
+            addConfirmed('Deadline', 'Stated deadline', rawQuote, 'deadline');
+          }
+        }
+        const casualDeadline = text.match(
+  /\b((?:k+a?l|parso|aaj|sham|shaam|raat)\s*(?:tak|evening|night)?|by\s+eod|eod|end\s+of\s+day|tonight|tomorrow|today|is\s+hafte|next\s+week)\b/i
+);
+if (!filledSlots.has('deadline') && casualDeadline) {
+  const q = casualDeadline[1].trim();
+  if (verifyQuote(q, text)) {
+    unclear.push({
+      id: 'u_' + uid(),
+      term: q,
+      quote: q,
+      reason: 'Casual/relative timeframe — confirm exact calendar date & time.'
+    });
+  }
+}
+const hinglishDeadline = text.match(/\b((?:k+a?l|aaj)\s+tak|by\s+eod|eod)\b/i);
+if (!filledSlots.has('deadline') && hinglishDeadline) {
+  const q = hinglishDeadline[1].trim();
+  if (verifyQuote(q, text)) {
+    unclear.push({
+      id: 'u_' + uid(),
+      term: q,
+      quote: q,
+      reason: 'Informal/relative cutoff — confirm exact calendar date & timezone.'
+    });
+  }
+}
+
+        const budgetMatch =
+  text.match(/\b(budget\s+(?:is\s+)?(?:[$€£₹]\s?[\d,]+(?:\.\d+)?|\d[\d,.]*\s?k?))\b/i) ||
+  text.match(/\b(\d[\d,.]*\s?(?:rupees?|rs\.?|inr|k))\b/i) ||
+  text.match(/([$€£₹]\s?[\d,]+(?:\.\d+)?)/);
+        if (budgetMatch) addConfirmed('Budget', 'Stated budget', budgetMatch[1].trim(), 'budget');
+
+        const contentMatch = text.match(/((?:content\s+owner\s*:?\s*)?(?:I|we|mai|main)(?:'ll|\s+will|\s+bhej|\s+send)?[^.\n]{0,60}(?:send|provide|share|bhej\s+d(?:unga|ungi|enge)|de\s+d(?:unga|ungi|enge))[^.\n]{0,60})/i);
+        if (contentMatch && !/\b(soon|eventually|maybe)\b/i.test(contentMatch[1])) {
+          addConfirmed('Content Owner', 'Asset handoff defined', contentMatch[1].trim(), 'content');
+        }
+
+        const accMatch = text.match(/((?:acceptance\s+criteria|definition\s+of\s+done)\s*:?\s*[^.\n]+)/i);
+        if (accMatch) addConfirmed('Acceptance Criteria', 'Sign-off criteria stated', accMatch[1].trim(), 'acceptance');
+
+        const missing = CORE_SLOTS.filter((s) => !filledSlots.has(s.key)).map((s) => ({
+          id: 'm_' + uid(),
+          key: s.key,
+          label: s.label,
+          status: 'TO BE CONFIRMED',
+          question: s.question
+        }));
+
+        const findCat = (cat) => confirmed.find((c) => c.category === cat)?.quote || 'TO BE CONFIRMED';
+        const delivTitles = confirmed.filter((c) => c.category === 'Deliverable').map((c) => c.title);
+        const featTitles = confirmed.filter((c) => c.category === 'Feature' || c.category === 'Platform').map((c) => c.title);
+
+        const draftBrief = [
+          'PROJECT BRIEF // BriefReady',
+          ' ',
+          `Deliverables:        ${delivTitles.length ? delivTitles.join(', ') : 'TO BE CONFIRMED'}`,
+          `Confirmed Features:  ${featTitles.length ? featTitles.join(', ') : 'TO BE CONFIRMED'}`,
+          `Pages / Scope:       ${findCat('Pages / Scope')}`,
+          `Content Owner:       ${findCat('Content Owner')}`,
+          `Deadline:            ${findCat('Deadline')}`,
+          `Budget:              ${findCat('Budget')}`,
+          `Acceptance Criteria: ${findCat('Acceptance Criteria')}`,
+          '',
+          missing.length
+            ? `MIA / OPEN DECISIONS: ${missing.map((m) => m.label).join(', ')}`
+            : 'All core scope decisions are locked in!'
+        ].join('\n');
+
+        const checklist = [
+          ...confirmed.filter((c) => c.category === 'Deliverable' || c.category === 'Feature' || c.category === 'Platform').map((c) => ({
+            id: 'ck_' + uid(), text: c.title, status: 'LOCKED IN', checked: false
+          })),
+          ...missing.map((m) => ({
+            id: 'ck_' + uid(), text: `${m.label}: TO BE CONFIRMED`, status: 'TO BE CONFIRMED', checked: false
+          }))
+        ];
+
+        const questions = [];
+        if (unclear.length) {
+          const terms = unclear.slice(0, 4).map((u) => `"${u.term}"`).join(', ');
+          questions.push({
+            id: 'q_' + uid(),
+            priority: 'HIGH',
+            source: `Vague wording (${terms})`,
+            text: `You mentioned ${terms} — could you share 2–3 reference links or exact targets so we hit the mark?`
+          });
+        }
+        missing.forEach((m) => {
+          questions.push({
+            id: 'q_' + uid(),
+            priority: ['pages', 'deadline', 'budget'].includes(m.key) ? 'HIGH' : 'MEDIUM',
+            source: `Missing: ${m.label}`,
+            text: m.question
+          });
+        });
+
+        state = {
+          analyzed: true,
+          leftMode: 'locked',
+          activeTab: 'triage',
+          activeHighlightId: null,
+          rawText: text,
+          confirmed,
+          unclear,
+          missing,
+          draftBrief,
+          checklist,
+          questions
+        };
+
+        saveState();
+        render();
+      }
+
+      function renderLockedText() {
+        const el = document.getElementById('lockedOriginalText');
+        const text = state.rawText;
+        if (!text) { el.innerHTML = ''; return; }
+
+        const spans = [];
+        const pushSpan = (id, quote, type) => {
+          const idx = text.toLowerCase().indexOf(quote.toLowerCase());
+          if (idx !== -1) spans.push({ id, start: idx, end: idx + quote.length, type });
+        };
+        state.confirmed.forEach((c) => pushSpan(c.id, c.quote, 'confirmed'));
+        state.unclear.forEach((u) => pushSpan(u.id, u.quote, 'unclear'));
+
+        spans.sort((a, b) => a.start - b.start || (b.end - b.start) - (a.end - a.start));
+        const clean = [];
+        let cursor = 0;
+        for (const s of spans) {
+          if (s.start >= cursor) { clean.push(s); cursor = s.end; }
+        }
+
+        let html = '';
+        let pos = 0;
+        for (const s of clean) {
+          html += esc(text.slice(pos, s.start));
+          const active = state.activeHighlightId === s.id ? ' hl-active' : '';
+          html += `<mark class="hl-${s.type}${active}" data-hl-id="${s.id}">${esc(text.slice(s.start, s.end))}</mark>`;
+          pos = s.end;
+        }
+        html += esc(text.slice(pos));
+        el.innerHTML = html;
+
+        el.querySelectorAll('mark[data-hl-id]').forEach((m) => {
+          m.addEventListener('click', () => {
+            state.activeHighlightId = m.dataset.hlId;
+            renderLockedText();
+          });
+        });
+      }
+
+      function focusQuote(id) {
+        if (state.leftMode !== 'locked') {
+          state.leftMode = 'locked';
+          renderLeftPane();
+        }
+        state.activeHighlightId = id;
+        renderLockedText();
+        const mark = document.querySelector(`mark[data-hl-id="${id}"]`);
+        if (mark) mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      function renderLeftPane() {
+        const isEdit = state.leftMode === 'edit' || !state.analyzed;
+        document.getElementById('leftEditMode').classList.toggle('hidden', !isEdit);
+        document.getElementById('leftLockedMode').classList.toggle('hidden', isEdit);
+        document.getElementById('sourceIconLock').classList.toggle('hidden', isEdit);
+
+        const active = 'bg-[var(--border-ink)] text-[var(--surface)]';
+        const idle = 'text-studio-ink hover:bg-[var(--surface-muted)]';
+        document.getElementById('btnModeEdit').className = `px-2.5 py-1 rounded-md transition ${isEdit ? active : idle}`;
+        document.getElementById('btnModeLock').className = `px-2.5 py-1 rounded-md transition ${!isEdit ? active : idle}`;
+
+        if (!isEdit) renderLockedText();
+      }
+
+      function renderClarityMeter() {
+        document.getElementById('countConfirmed').textContent = state.confirmed.length;
+        document.getElementById('countUnclear').textContent = state.unclear.length;
+        document.getElementById('countMissing').textContent = state.missing.length;
+
+        const filled = CORE_SLOTS.length - state.missing.length;
+        const penalty = Math.min(state.unclear.length * 4, 20);
+        const pct = Math.max(0, Math.min(100, Math.round((filled / CORE_SLOTS.length) * 100) - penalty));
+        document.getElementById('clarityPct').textContent = `${pct}%`;
+
+        const bar = document.getElementById('clarityBar');
+        bar.style.width = `${pct}%`;
+        bar.className = `h-full clarity-stripes transition-all duration-500 border-r-2 border-studio-ink ${
+          pct >= 75 ? 'bg-studio-mint' : pct >= 45 ? 'bg-studio-mustard' : 'bg-studio-coral'
+        }`;
+      }
+
+      function renderTriage() {
+        const cWrap = document.getElementById('confirmedList');
+        cWrap.innerHTML = state.confirmed.length
+          ? state.confirmed.map((c) => `
+            <div data-focus-id="${c.id}" class="nb-card-sm rounded-xl bg-studio-mint/45 p-3.5 cursor-pointer hover:-translate-y-0.5 transition">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-studio-mintInk">${esc(c.category)}</span>
+                  <div class="font-display font-bold text-base text-studio-ink">${esc(c.title)}</div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-studio-mint text-studio-mintInk border-2 border-studio-ink font-mono text-[10px] font-bold shrink-0">LOCKED IN</span>
+              </div>
+              <div class="mt-2 font-mono text-xs bg-[var(--surface)] border-2 border-studio-ink rounded-lg px-2.5 py-1.5 text-studio-mintInk">
+                "${esc(c.quote)}"
+              </div>
+            </div>
+          `).join('')
+          : `<div class="rounded-xl border-2 border-dashed border-studio-ink p-4 font-mono text-xs studio-subtext">No explicit locked-in requirements found yet.</div>`;
+
+        const uWrap = document.getElementById('unclearList');
+        uWrap.innerHTML = state.unclear.length
+          ? state.unclear.map((u) => `
+            <div data-focus-id="${u.id}" class="nb-card-sm rounded-xl bg-studio-mustard/55 p-3.5 cursor-pointer hover:-translate-y-0.5 transition">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono font-bold text-sm bg-[var(--surface)] border-2 border-studio-ink rounded-md px-2 py-0.5 text-studio-mustardInk">"${esc(u.term)}"</span>
+                <span class="px-2 py-0.5 rounded-full bg-studio-mustard text-studio-mustardInk border-2 border-studio-ink font-mono text-[10px] font-bold shrink-0">HUH? VAGUE</span>
+              </div>
+              <p class="text-xs font-medium text-studio-ink mt-2">${esc(u.reason)}</p>
+            </div>
+          `).join('')
+          : `<div class="rounded-xl border-2 border-dashed border-studio-ink p-4 font-mono text-xs studio-subtext">Nice! No vague buzzwords flagged.</div>`;
+
+        const mWrap = document.getElementById('missingList');
+        mWrap.innerHTML = state.missing.length
+          ? state.missing.map((m) => `
+            <div class="nb-card-sm rounded-xl bg-studio-coral/55 p-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-display font-bold text-sm text-studio-coralInk">${esc(m.label)}</span>
+                <span class="px-2 py-0.5 rounded-full bg-[var(--surface)] border-2 border-studio-ink font-mono text-[9px] font-bold text-studio-coralInk shrink-0">TO BE CONFIRMED</span>
+              </div>
+              <p class="text-xs text-studio-ink mt-1.5">${esc(m.question)}</p>
+            </div>
+          `).join('')
+          : `<div class="sm:col-span-2 nb-card-sm rounded-xl bg-studio-mint p-4 font-display font-bold text-sm text-studio-mintInk">Boom! Every core decision slot is covered.</div>`;
+
+        document.querySelectorAll('[data-focus-id]').forEach((el) => {
+          el.addEventListener('click', () => focusQuote(el.dataset.focusId));
+        });
+      }
+
+      function renderChecklist() {
+        const wrap = document.getElementById('checklistItems');
+        wrap.innerHTML = state.checklist.map((item) => {
+          const isLocked = item.status === 'LOCKED IN';
+          const badge = isLocked
+            ? 'bg-studio-mint text-studio-mintInk'
+            : 'bg-studio-coral text-studio-coralInk';
+          return `
+            <div class="nb-card-sm rounded-xl bg-[var(--surface)] px-3 py-2.5 flex items-center gap-2.5">
+              <input type="checkbox" data-cl-check="${item.id}" ${item.checked ? 'checked' : ''} class="w-4 h-4 accent-[#6C5CE7] cursor-pointer" />
+              <input type="text" data-cl-text="${item.id}" value="${esc(item.text)}" class="flex-1 bg-transparent text-sm font-medium text-studio-ink focus:outline-none ${item.checked ? 'line-through opacity-50' : ''}" />
+              <span class="hidden sm:inline-flex px-2 py-0.5 rounded-full border-2 border-studio-ink font-mono text-[10px] font-bold ${badge} shrink-0">${esc(item.status)}</span>
+              <button data-cl-del="${item.id}" class="font-mono font-bold text-xs px-1.5 py-0.5 rounded hover:bg-studio-coral transition" title="Remove">✕</button>
+            </div>
+          `;
+        }).join('');
+
+        wrap.querySelectorAll('[data-cl-check]').forEach((cb) => {
+          cb.addEventListener('change', () => {
+            const it = state.checklist.find((i) => i.id === cb.dataset.clCheck);
+            if (it) it.checked = cb.checked;
+            saveState();
+            renderChecklist();
+          });
+        });
+        wrap.querySelectorAll('[data-cl-text]').forEach((inp) => {
+          inp.addEventListener('input', () => {
+            const it = state.checklist.find((i) => i.id === inp.dataset.clText);
+            if (it) it.text = inp.value;
+            saveState();
+          });
+        });
+        wrap.querySelectorAll('[data-cl-del]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.checklist = state.checklist.filter((i) => i.id !== btn.dataset.clDel);
+            saveState();
+            renderChecklist();
+          });
+        });
+      }
+
+      function renderQuestions() {
+        const wrap = document.getElementById('questionsList');
+        wrap.innerHTML = state.questions.length
+          ? state.questions.map((q) => {
+              const badge = q.priority === 'HIGH'
+                ? 'bg-studio-coral text-studio-coralInk'
+                : 'bg-studio-mustard text-studio-mustardInk';
+              return `
+                <div class="nb-card-sm rounded-xl bg-[var(--surface)] p-3.5 space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="px-2 py-0.5 rounded-full border-2 border-studio-ink font-mono text-[10px] font-bold ${badge}">${q.priority}</span>
+                      <span class="font-mono text-[11px] font-bold studio-subtext">${esc(q.source)}</span>
+                    </div>
+                    <button data-q-del="${q.id}" class="font-mono font-bold text-xs px-1.5 py-0.5 rounded hover:bg-studio-coral transition" title="Remove">✕</button>
+                  </div>
+                  <textarea data-q-text="${q.id}" rows="2" class="w-full nb-input rounded-lg px-3 py-2 text-sm text-studio-ink">${esc(q.text)}</textarea>
+                </div>
+              `;
+            }).join('')
+          : `<div class="rounded-xl border-2 border-dashed border-studio-ink p-4 font-mono text-xs studio-subtext">Zero clarifying questions needed — rare client W!</div>`;
+
+        wrap.querySelectorAll('[data-q-text]').forEach((ta) => {
+          ta.addEventListener('input', () => {
+            const q = state.questions.find((i) => i.id === ta.dataset.qText);
+            if (q) q.text = ta.value;
+            saveState();
+          });
+        });
+        wrap.querySelectorAll('[data-q-del]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.questions = state.questions.filter((i) => i.id !== btn.dataset.qDel);
+            saveState();
+            renderQuestions();
+          });
+        });
+      }
+
+      function renderTabs() {
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          const isActive = btn.dataset.tab === state.activeTab;
+          btn.classList.toggle('bg-studio-cobalt', isActive);
+          btn.classList.toggle('text-white', isActive);
+          btn.classList.toggle('bg-[var(--surface-muted)]', !isActive);
+          btn.classList.toggle('text-studio-ink', !isActive);
+          btn.classList.toggle('hover:bg-studio-mustard', !isActive);
+        });
+        document.querySelectorAll('.tab-panel').forEach((p) => {
+          p.classList.toggle('hidden', p.id !== `tab-${state.activeTab}`);
+        });
+      }
+
+      function render() {
+        document.getElementById('rawInput').value = state.rawText;
+        renderLeftPane();
+        document.getElementById('emptyRightState').classList.toggle('hidden', state.analyzed);
+        document.getElementById('resultsWorkspace').classList.toggle('hidden', !state.analyzed);
+
+        if (state.analyzed) {
+          renderClarityMeter();
+          renderTabs();
+          renderTriage();
+          document.getElementById('draftBriefArea').value = state.draftBrief;
+          renderChecklist();
+          renderQuestions();
+        }
+      }
+
+      document.getElementById('btnThemeToggle').addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+      });
+
+      document.getElementById('rawInput').addEventListener('input', (e) => {
+        state.rawText = e.target.value;
+        saveState();
+      });
+
+      document.getElementById('rawInput').addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+          e.preventDefault();
+          const txt = e.target.value.trim();
+          if (txt) analyze(txt);
+        }
+      });
+
+      document.getElementById('btnAnalyze').addEventListener('click', () => {
+        const txt = document.getElementById('rawInput').value.trim();
+        if (!txt) { showToast('Paste some chaos first!'); return; }
+        analyze(txt);
+        showToast('Triage complete!');
+      });
+
+      document.getElementById('btnModeEdit').addEventListener('click', () => {
+        state.leftMode = 'edit';
+        saveState();
+        renderLeftPane();
+      });
+
+      document.getElementById('btnModeLock').addEventListener('click', () => {
+        if (!state.analyzed) { showToast('Hit Triage first!'); return; }
+        state.leftMode = 'locked';
+        saveState();
+        renderLeftPane();
+      });
+
+      document.getElementById('btnClearNew').addEventListener('click', () => {
+        state = {
+          analyzed: false, leftMode: 'edit', activeTab: 'triage',
+          activeHighlightId: null, rawText: '', confirmed: [], unclear: [], missing: [],
+          draftBrief: '', checklist: [], questions: []
+        };
+        saveState();
+        render();
+        showToast('Fresh canvas ready!');
+      });
+
+      document.querySelectorAll('.sample-option').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const k = btn.dataset.sample;
+          if (!SAMPLES[k]) return;
+          analyze(SAMPLES[k]);
+          showToast('Loaded sample!');
+        });
+      });
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeTab = btn.dataset.tab;
+          saveState();
+          renderTabs();
+        });
+      });
+
+      document.getElementById('draftBriefArea').addEventListener('input', (e) => {
+        state.draftBrief = e.target.value;
+        saveState();
+      });
+
+      document.getElementById('btnCopyBrief').addEventListener('click', () => {
+        copyText(document.getElementById('draftBriefArea').value, 'Copied Brief!');
+      });
+
+      document.getElementById('addChecklistForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('newChecklistInput');
+        const val = inp.value.trim();
+        if (!val) return;
+        state.checklist.push({ id: 'ck_' + uid(), text: val, status: 'TO BE CONFIRMED', checked: false });
+        inp.value = '';
+        saveState();
+        renderChecklist();
+        showToast('Added item!');
+      });
+
+      document.getElementById('btnCopyChecklist').addEventListener('click', () => {
+        const text = state.checklist.map((i) => `[${i.checked ? 'x' : ' '}] ${i.text} (${i.status})`).join('\n');
+        copyText(text || 'No deliverables', 'Copied Checklist!');
+      });
+
+      document.getElementById('btnAddQuestion').addEventListener('click', () => {
+        state.questions.push({ id: 'q_' + uid(), priority: 'MEDIUM', source: 'Custom question', text: '' });
+        saveState();
+        renderQuestions();
+      });
+
+      document.getElementById('btnCopyQuestions').addEventListener('click', () => {
+        const lines = [
+          'Hey! Before we kick off, could you quickly confirm these?',
+          '',
+          ...state.questions.map((q, i) => `${i + 1}. [${q.priority}] ${q.text}`)
+        ];
+        copyText(lines.join('\n'), 'Copied All Questions!');
+      });
+
+      loadTheme();
+      loadState();
+      render();
+    })();
+  </script>
+</body>
+</html>
